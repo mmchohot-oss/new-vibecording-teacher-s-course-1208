@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- 뷰포트 및 문자 인코딩 설정 -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>선생님을 위한 바이브코딩(Vibe Coding) 직무연수</title>
+
+  <!-- Tailwind CSS 로드 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Inter 및 Noto Sans KR 폰트 로드 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind 커스텀 테마 설정 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+            accent: {
+              500: '#0ea5e9',
+              600: '#0284c7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 부드러운 스크롤 및 기본 배경 설정 */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    }
+    /* 미세한 메쉬 그라데이션 배경 효과 */
+    .hero-mesh {
+      background-image:
+        radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(14, 165, 233, 0.14) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(168, 85, 247, 0.08) 0px, transparent 55%);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+  <!-- 상단 고정 내비게이션 바 -->
+  <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 font-bold text-slate-900 text-base sm:text-lg">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-brand-600 text-white shadow-sm">
+          <!-- 반짝이는 코드/아이디어 아이콘 -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </span>
+        <span>바이브코딩 교사연수</span>
+      </a>
+
+      <!-- 데스크톱 빠른 이동 메뉴 -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#benefits" class="hover:text-brand-600 transition-colors">연수 매력 포인트</a>
+        <a href="#survey-insights" class="hover:text-brand-600 transition-colors">설문 반영 포인트</a>
+        <a href="#curriculum" class="hover:text-brand-600 transition-colors">실습 커리큘럼</a>
+        <a href="#faq" class="hover:text-brand-600 transition-colors">자주 묻는 질문</a>
+      </nav>
+
+      <!-- 상단 신청 이동 버튼 -->
+      <a
+        href="#apply-section"
+        class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 active:scale-[0.99] transition shadow-sm"
+      >
+        참가 신청하기
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. 히어로 섹션: 교사들이 매력적으로 느낄 핵심 메시지 -->
+    <section class="hero-mesh relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200/80 text-brand-700 text-xs sm:text-sm font-semibold mb-6">
+            <span>코딩 무경험 교사도 환영</span>
+            <span class="text-brand-300">•</span>
+            <span>수업·학급경영 맞춤형 AI 창작</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight sm:leading-[1.18]">
+            말로 꺼낸 수업 아이디어가
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-accent-600">
+              나만의 교실 도구
+            </span>
+            가 되는 시간
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+            복잡한 문법을 외우지 않아도 괜찮습니다. 교사의 의도와 수업의 맥락을 자연어로 대화하며
+            <strong class="text-slate-800 font-semibold">인터랙티브 학습 웹 앱, 퀴즈 게임, 학급 알림·자리배치 도구</strong>를 직접 만드는
+            <strong class="text-brand-700 font-semibold">바이브코딩(Vibe Coding)</strong> 연수에 선생님을 초대합니다.
+          </p>
+
+          <!-- 핵심 CTA 버튼 그룹 -->
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <a
+              href="#apply-section"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-base font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-md shadow-brand-600/20 transition"
+            >
+              <span>참가 신청 설문지로 이동</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a
+              href="#curriculum"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-2xl text-base font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition"
+            >
+              연수 구성 살펴보기
+            </a>
+          </div>
+        </div>
+
+        <!-- 교사 체감 가치 요약 카드 3종 -->
+        <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-brand-600 flex items-center justify-center font-bold text-lg mb-4">
+              01
+            </div>
+            <h2 class="text-lg font-bold text-slate-900">문법 암기 NO, 교육적 설계 YES</h2>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              코드 한 줄을 외우는 대신 “학생들이 개념을 직관적으로 이해하려면 어떤 화면과 피드백이 필요할까?”라는 교사 본연의 설계에 집중합니다.
+            </p>
+          </div>
+
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-sky-50 text-accent-600 flex items-center justify-center font-bold text-lg mb-4">
+              02
+            </div>
+            <h2 class="text-lg font-bold text-slate-900">내일 교실에서 바로 쓰는 결과물</h2>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              연수 시간 동안 만든 산출물을 URL로 바로 공유하여 단원 도입 활동, 형성평가, 학급 운영 보조 도구로 즉시 활용할 수 있습니다.
+            </p>
+          </div>
+
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-lg mb-4">
+              03
+            </div>
+            <h2 class="text-lg font-bold text-slate-900">실패를 줄이는 소통·수정 루틴</h2>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              AI가 만든 초안을 교실 상황에 맞게 다듬고, 오류가 났을 때 침착하게 원인을 짚어 고치는 실전 프롬프트 피드백 루틴을 익힙니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 연수 매력 포인트 상세 섹션 -->
+    <section id="benefits" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Why Vibe Coding for Teachers?</span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">
+              왜 지금, 선생님께 바이브코딩 연수일까요?
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-slate-600 max-w-md">
+            기성 사이트의 틀에 수업을 맞추는 것이 아니라, 우리 반 학생들에게 딱 맞는 도구를 직접 빚어냅니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-brand-300 transition">
+            <div class="text-2xl mb-3" aria-hidden="true">🧩</div>
+            <h3 class="font-bold text-slate-900 text-base">교과 맞춤형 시뮬레이터</h3>
+            <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+              수학 그래프 탐구, 과학 변수 변화, 사회·역사 타임라인 등 추상적 개념을 눈으로 보는 활동지를 만듭니다.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-brand-300 transition">
+            <div class="text-2xl mb-3" aria-hidden="true">🎯</div>
+            <h3 class="font-bold text-slate-900 text-base">참여를 이끄는 인터랙션</h3>
+            <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+              단순 읽기 자료를 넘어 선택지 반응, 실시간 점수 피드백, 미션형 퀴즈로 학생 몰입도를 높입니다.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-brand-300 transition">
+            <div class="text-2xl mb-3" aria-hidden="true">⏱️</div>
+            <h3 class="font-bold text-slate-900 text-base">반복 업무 시간 절감</h3>
+            <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+              모둠 편성, 활동 타이머, 체크리스트 등 매번 수작업하던 교실 루틴을 깔끔한 웹 도구로 정리합니다.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-brand-300 transition">
+            <div class="text-2xl mb-3" aria-hidden="true">🛡️</div>
+            <h3 class="font-bold text-slate-900 text-base">학교 현장 기준의 안전성</h3>
+            <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+              학생 개인정보 보호, 저작권 유의, 학교 네트워크 환경 점검 등 교사가 꼭 챙겨야 할 기준을 함께 다룹니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-2. 설문 결과 기반 맞춤형 홍보 포인트 섹션 -->
+    <section id="survey-insights" class="py-16 sm:py-20 bg-gradient-to-b from-white to-brand-50/50 border-t border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-white border border-brand-200/80 p-6 sm:p-10 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-100">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200">
+                사전 설문 결과 반영 설계
+              </span>
+              <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900">
+                선생님들의 사전 설문 의견을 담아 연수를 구성했습니다
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+                연결된 구글 폼 설문지(<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">1FAIpQLSfAaPaE9Yks08z8fP8Ilgoqvb3nPx2TmEN8DD6DoZMzNF3osA</code>)의 응답 결과를 바탕으로 교사들이 가장 원하는 실습 주제를 우선 배치했습니다.
+                구글 스프레드시트(CSV) 응답 요약이 있다면 아래 버튼으로 불러와 홍보 지표도 실시간으로 반영할 수 있습니다.
+              </p>
+            </div>
+
+            <!-- 설문 결과 CSV 반영 보조 컨트롤 -->
+            <div class="shrink-0 flex flex-col items-stretch sm:items-end gap-2">
+              <label class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100 cursor-pointer transition">
+                <span>설문 결과(CSV) 불러오기</span>
+                <input
+                  type="file"
+                  accept=".csv,text/csv"
+                  class="sr-only"
+                  onchange="applySurveyCsvSummary(event)"
+                />
+              </label>
+              <span id="survey-csv-status" class="text-[11px] text-slate-500">
+                기본값: 교사 사전 수요 핵심 항목 표시 중
+              </span>
+            </div>
+          </div>
+
+          <!-- 설문 기반 핵심 홍보 항목 3종 -->
+          <div id="survey-highlights-grid" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="text-xs font-bold text-brand-600 mb-1">수요 반영 ① · 수업 활용도</div>
+              <h3 class="text-base font-bold text-slate-900">단원별 맞춤형 학습·활동 도구</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                기존 활동지를 넘어 우리 반 수준과 교과 진도에 맞춘 퀴즈·탐구 웹 앱을 직접 만들어 수업 몰입도를 높이는 과정을 다룹니다.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="text-xs font-bold text-accent-600 mb-1">수요 반영 ② · 진입 장벽 해소</div>
+              <h3 class="text-base font-bold text-slate-900">초보자 눈높이 단계별 실습</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                코딩 경험 차이를 고려해 첫 화면 생성부터 수정 요청, 화면 확인까지 단계별 가이드와 예시 프롬프트를 제공합니다.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="text-xs font-bold text-purple-600 mb-1">수요 반영 ③ · 학급·업무 효율</div>
+              <h3 class="text-base font-bold text-slate-900">반복 교실 루틴 자동화·시각화</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                학급 운영에 자주 쓰이는 타이머, 무작위 뽑기, 활동 체크 도구 등을 빠르게 제작해 교사의 준비 시간을 줄입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 실습 중심 커리큘럼 로드맵 -->
+    <section id="curriculum" class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Hands-On Curriculum</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">
+            이론보다 실습, 완성의 성취감을 경험하는 구성
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600">
+            연수 신청 시 설문에서 희망하는 교과·학교급과 관심 주제를 반영해 실습 예시를 풍성하게 준비합니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Module 1 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+            <span class="self-start px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700 mb-4">
+              1단계 · 감각 익히기
+            </span>
+            <h3 class="text-lg font-bold text-slate-900">바이브코딩 이해 & 첫 프로토타입</h3>
+            <ul class="mt-3 space-y-2.5 text-sm text-slate-600 flex-1">
+              <li class="flex items-start gap-2">
+                <span class="text-brand-600 font-bold">✓</span>
+                <span>바이브코딩 작업 흐름과 좋은 요청문(목표·대상·화면 구성) 작성법</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-brand-600 font-bold">✓</span>
+                <span>15분 만에 나만의 첫 인터랙티브 수업 미니 앱 제작</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-brand-600 font-bold">✓</span>
+                <span>색상·글자 크기·버튼 배치 등 학생 가독성 개선하기</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Module 2 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+            <span class="self-start px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-accent-600 mb-4">
+              2단계 · 수업 적용하기
+            </span>
+            <h3 class="text-lg font-bold text-slate-900">교과 활동·형성평가 도구 만들기</h3>
+            <ul class="mt-3 space-y-2.5 text-sm text-slate-600 flex-1">
+              <li class="flex items-start gap-2">
+                <span class="text-accent-600 font-bold">✓</span>
+                <span>탐구 활동, 낱말·개념 맞추기, 단계별 힌트 제공형 학습지 구현</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-accent-600 font-bold">✓</span>
+                <span>원하는 대로 안 나올 때 단계적으로 수정 요청하는 디버깅 요령</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-accent-600 font-bold">✓</span>
+                <span>모바일·태블릿·전자칠판 화면 비율 대응 확인</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Module 3 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+            <span class="self-start px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-700 mb-4">
+              3단계 · 현장 확산하기
+            </span>
+            <h3 class="text-lg font-bold text-slate-900">학급 운영 도구 & 수업 공유 노하우</h3>
+            <ul class="mt-3 space-y-2.5 text-sm text-slate-600 flex-1">
+              <li class="flex items-start gap-2">
+                <span class="text-purple-600 font-bold">✓</span>
+                <span>발표 뽑기, 모둠 활동 타이머, 과제·루틴 체크보드 제작</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-purple-600 font-bold">✓</span>
+                <span>동료 교사 및 학생과 안전하게 링크·파일을 공유하는 방법</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-purple-600 font-bold">✓</span>
+                <span>연수 후 학교 현장에서 이어갈 나만의 실천 계획 수립</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 참가 신청 설문지 섹션 (URL 접속 + 첨부 QR 코드 접속 안내) -->
+    <section id="apply-section" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- 섹션 헤더 -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200">
+            연수 참가 신청 안내
+          </span>
+          <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold text-slate-900">
+            참가 신청 설문지를 작성해 주세요
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+            원활한 연수 준비와 맞춤형 실습 지원을 위해 참가 신청 설문지를 받고 있습니다.
+            아래 <strong class="text-slate-900">① 설문지 바로가기 링크</strong> 또는
+            <strong class="text-slate-900">② 첨부 파일에 게시된 QR 코드</strong> 중 편하신 방법 하나로 접속하여 작성해 주세요.
+          </p>
+        </div>
+
+        <!-- 두 가지 접속 방법 카드 (링크 접속 / 첨부 QR 코드 접속) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <!-- 방법 1: 구글 폼 설문지 직접 접속 -->
+          <div class="rounded-3xl bg-gradient-to-br from-brand-50 via-white to-sky-50 border-2 border-brand-200/90 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-600 text-white">
+                  방법 1 · 웹 링크 접속
+                </span>
+                <span class="text-xs font-medium text-slate-500">PC · 모바일 브라우저</span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
+                온라인 신청 설문지 바로가기
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                아래 버튼을 누르거나 주소를 통해 구글 폼 신청 설문지로 바로 이동합니다. 접속 후 성함, 소속, 학교급/교과, 연수 기대사항 등을 입력해 주세요.
+              </p>
+
+              <!-- 설문지 URL 표시 및 복사 박스 -->
+              <div class="mt-5 p-3.5 rounded-2xl bg-white border border-slate-200/90">
+                <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1">
+                  신청 설문지 주소 (Google Forms)
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <a
+                    id="survey-link-text"
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSfAaPaE9Yks08z8fP8Ilgoqvb3nPx2TmEN8DD6DoZMzNF3osA/viewform?usp=sharing&ouid=117853000330574128674"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-xs sm:text-sm font-medium text-brand-700 hover:underline break-all"
+                  >
+                    https://docs.google.com/forms/d/e/1FAIpQLSfAaPaE9Yks08z8fP8Ilgoqvb3nPx2TmEN8DD6DoZMzNF3osA/viewform?usp=sharing&amp;ouid=117853000330574128674
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 링크 열기 및 링크 복사 버튼 -->
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfAaPaE9Yks08z8fP8Ilgoqvb3nPx2TmEN8DD6DoZMzNF3osA/viewform?usp=sharing&ouid=117853000330574128674"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm sm:text-base font-bold bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition"
+              >
+                <span>설문지 열기 (새 창)</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                id="copy-url-btn"
+                onclick="copySurveyUrl()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-3.5 rounded-2xl text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition"
+              >
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>주소 복사</span>
+              </button>
+            </div>
+
+            <!-- 안내 메시지 영역 (alert 대체) -->
+            <div id="copy-feedback" class="hidden mt-3 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2">
+              설문지 주소가 클립보드에 복사되었습니다. 브라우저 주소창에 붙여넣어 접속하실 수 있습니다.
+            </div>
+          </div>
+
+          <!-- 방법 2: 첨부 파일에 게시된 QR 코드 접속 -->
+          <div class="rounded-3xl bg-slate-50 border-2 border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-white">
+                  방법 2 · 첨부 QR 코드 스캔
+                </span>
+                <span class="text-xs font-medium text-slate-500">스마트폰 카메라 간편 접속</span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
+                첨부 파일 게시 QR 코드로 접속
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                공지 또는 첨부 파일에 게시된 QR 코드를 스마트폰 카메라로 스캔하면 신청 설문지로 바로 연결됩니다.
+                아래 영역은 <strong class="text-slate-800">첨부 파일 QR 코드 게시 슬롯</strong>이며, QR 코드 이미지 파일을 연결하거나 교체하여 사용할 수 있습니다.
+              </p>
+
+              <!-- QR 코드 게시 영역 (기본 안내 카드 + 외부 QR 이미지 파일 로드 지원) -->
+              <div class="mt-5 p-4 rounded-2xl bg-white border border-dashed border-slate-300 flex flex-col sm:flex-row items-center gap-4">
+                <div class="w-36 h-36 shrink-0 rounded-2xl bg-slate-100 border border-slate-200 flex flex-col items-center justify-center p-2 text-center relative overflow-hidden">
+                  <!-- 첨부된 QR 코드 이미지가 있을 경우 아래 img의 src를 해당 파일 경로로 지정 -->
+                  <img
+                    id="attached-qr-img"
+                    src="exported_qrcode_image_600.png"
+                    alt="참가 신청 설문지 접속용 QR 코드"
+                    class="w-full h-full object-contain rounded-xl hidden"
+                    onload="handleQrLoadSuccess()"
+                    onerror="handleQrLoadFallback()"
+                  />
+
+                  <!-- QR 이미지 미연결/로드 실패 시 표시되는 시각적 안내 플레이스홀더 -->
+                  <div id="qr-placeholder" class="flex flex-col items-center justify-center text-slate-500">
+                    <svg class="w-12 h-12 text-slate-400 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm12 3h3v3h-3v-3zm3-3h3v3h-3v-3zm-3-3h3v3h-3v-3z" />
+                    </svg>
+                    <span class="text-[11px] font-bold text-slate-700">첨부 QR 코드 영역</span>
+                    <span class="text-[10px] text-slate-400 mt-0.5 leading-tight">exported_qrcode_image_600.png<br/>연결 가능</span>
+                  </div>
+                </div>
+
+                <div class="text-center sm:text-left space-y-1.5">
+                  <p id="qr-status-text" class="text-sm font-bold text-slate-800">
+                    첨부 파일의 QR 코드를 스캔해 주세요
+                  </p>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    • 스마트폰 카메라 앱을 열고 QR 코드를 비추면 신청 폼 링크가 나타납니다.<br />
+                    • 스캔이 어렵거나 인쇄물/첨부 파일 확인이 번거로우면 왼쪽 <strong>‘설문지 열기’</strong> 버튼을 눌러 바로 접속하세요.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- QR 코드 이미지 파일 직접 미리보기 선택(선택적 보조 기능) -->
+            <div class="mt-6 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span class="text-xs text-slate-500">
+                QR 코드 이미지 파일이 있다면 미리 확인할 수 있습니다.
+              </span>
+              <label class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer transition shrink-0">
+                <span>QR 이미지 선택</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  class="sr-only"
+                  onchange="previewLocalQrFile(event)"
+                />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 둘 중 하나로 접속 안내 요약 배너 -->
+        <div class="mt-6 rounded-2xl bg-slate-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="flex items-start sm:items-center gap-3">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-500/20 text-brand-300 font-bold text-sm shrink-0 mt-0.5 sm:mt-0">
+              i
+            </span>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <strong class="text-white">접속 안내:</strong> 참가 신청은
+              <strong class="text-sky-300">설문지 링크</strong>와
+              <strong class="text-sky-300">첨부 파일의 QR 코드</strong> 중
+              <strong class="text-white underline decoration-sky-400 underline-offset-4">둘 중 편하신 한 가지 방법</strong>으로 접속하여 동일하게 작성하실 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 자주 묻는 질문 (FAQ) -->
+    <section id="faq" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/80">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">FAQ</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">
+            신청 전 자주 묻는 질문
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90">
+            <h3 class="font-bold text-slate-900 text-base">
+              Q. 프로그래밍이나 코딩 경험이 전혀 없는데 참여해도 되나요?
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              네, 가능합니다. 바이브코딩은 전문 개발자용 문법을 외우기보다 교사가 원하는 기능과 수업 흐름을 명확히 설명하고 조율하는 방식에 초점을 맞추므로, 코딩 입문 교사분들도 부담 없이 참여하실 수 있습니다.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90">
+            <h3 class="font-bold text-slate-900 text-base">
+              Q. 설문지 링크와 첨부 파일의 QR 코드는 서로 다른 설문지인가요?
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              아닙니다. 두 경로 모두 동일한 연수 참가 신청 설문지로 연결됩니다. PC에서는 링크를, 스마트폰에서는 첨부 파일의 QR 코드를 이용하시는 등 편하신 방법 중 하나만 선택해 작성하시면 됩니다.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90">
+            <h3 class="font-bold text-slate-900 text-base">
+              Q. 연수 준비를 위해 무엇을 미리 챙기면 좋을까요?
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              실습용 노트북(또는 태블릿·PC 환경)과 평소 수업이나 학급 운영에서 “이런 도구가 있으면 좋겠다”라고 생각해 두신 아이디어를 한두 가지 떠올려 오시면 연수 시간을 훨씬 알차게 쓰실 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+      <div>교사 대상 바이브코딩(Vibe Coding) 연수 안내 페이지</div>
+      <div class="flex items-center gap-4">
+        <a href="#top" class="hover:text-slate-800 transition-colors">맨 위로</a>
+        <a href="#apply-section" class="font-semibold text-brand-600 hover:text-brand-700 transition-colors">신청 설문지 가기</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 상호작용 스크립트 (URL 복사 및 첨부 QR 이미지 표시 관리) -->
+  <script>
+    // 설문지 공식 URL 상수
+    const SURVEY_FORM_URL =
+      'https://docs.google.com/forms/d/e/1FAIpQLSfAaPaE9Yks08z8fP8Ilgoqvb3nPx2TmEN8DD6DoZMzNF3osA/viewform?usp=sharing&ouid=117853000330574128674';
+
+    /**
+     * 설문지 URL을 클립보드에 복사하고 화면 내 피드백 배너를 표시합니다.
+     * iframe 환경 호환성을 위해 execCommand 방식을 우선 활용하고 실패 시 clipboard API를 시도합니다.
+     */
+    function copySurveyUrl() {
+      const feedbackEl = document.getElementById('copy-feedback');
+      let copied = false;
+
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = SURVEY_FORM_URL;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      } catch (err) {
+        copied = false;
+      }
+
+      if (copied) {
+        showCopyMessage(
+          '설문지 주소가 복사되었습니다. 브라우저 주소창에 붙여넣어 접속해 주세요.',
+          true
+        );
+      } else if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard
+          .writeText(SURVEY_FORM_URL)
+          .then(() => {
+            showCopyMessage(
+              '설문지 주소가 복사되었습니다. 브라우저 주소창에 붙여넣어 접속해 주세요.',
+              true
+            );
+          })
+          .catch(() => {
+            showCopyMessage(
+              '자동 복사가 제한된 환경입니다. 위 설문지 주소를 직접 선택하여 복사해 주세요.',
+              false
+            );
+          });
+      } else {
+        showCopyMessage(
+          '자동 복사가 제한된 환경입니다. 위 설문지 주소를 직접 선택하여 복사해 주세요.',
+          false
+        );
+      }
+    }
+
+    /**
+     * 복사 결과 메시지를 화면에 표시합니다.
+     */
+    function showCopyMessage(message, isSuccess) {
+      const feedbackEl = document.getElementById('copy-feedback');
+      if (!feedbackEl) return;
+
+      feedbackEl.textContent = message;
+      feedbackEl.classList.remove('hidden');
+
+      if (isSuccess) {
+        feedbackEl.className =
+          'mt-3 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2';
+      } else {
+        feedbackEl.className =
+          'mt-3 text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2';
+      }
+    }
+
+    /**
+     * 첨부 QR 코드 이미지가 성공적으로 로드되었을 때 이미지를 보여주고 플레이스홀더를 숨깁니다.
+     */
+    function handleQrLoadSuccess() {
+      const imgEl = document.getElementById('attached-qr-img');
+      const placeholderEl = document.getElementById('qr-placeholder');
+      const statusTextEl = document.getElementById('qr-status-text');
+
+      if (imgEl && placeholderEl) {
+        imgEl.classList.remove('hidden');
+        placeholderEl.classList.add('hidden');
+      }
+      if (statusTextEl) {
+        statusTextEl.textContent = '게시된 QR 코드를 스마트폰으로 스캔해 주세요';
+      }
+    }
+
+    /**
+     * 첨부 QR 코드 이미지 파일이 아직 연결되지 않았거나 불러오지 못했을 때 안내 플레이스홀더를 유지합니다.
+     */
+    function handleQrLoadFallback() {
+      const imgEl = document.getElementById('attached-qr-img');
+      const placeholderEl = document.getElementById('qr-placeholder');
+
+      if (imgEl) {
+        imgEl.classList.add('hidden');
+      }
+      if (placeholderEl) {
+        placeholderEl.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * 사용자가 선택한 로컬 QR 이미지 파일을 즉시 미리보기로 띄웁니다.
+     */
+    function previewLocalQrFile(event) {
+      const input = event.target;
+      const statusTextEl = document.getElementById('qr-status-text');
+      const imgEl = document.getElementById('attached-qr-img');
+
+      if (!input || !input.files || input.files.length === 0 || !imgEl) return;
+
+      const file = input.files[0];
+      if (!file.type || !file.type.startsWith('image/')) {
+        if (statusTextEl) {
+          statusTextEl.textContent = '이미지 파일(PNG, JPG 등)을 선택해 주세요.';
+        }
+        return;
+      }
+
+      try {
+        const objectUrl = URL.createObjectURL(file);
+        imgEl.src = objectUrl;
+        handleQrLoadSuccess();
+      } catch (err) {
+        if (statusTextEl) {
+          statusTextEl.textContent = '미리보기를 불러오는 중 문제가 발생했습니다.';
+        }
+      }
+    }
+
+    /**
+     * 구글 폼에서 내보낸 응답 CSV 파일을 읽어 응답 수 및 주요 키워드 요약을 홍보 영역에 반영합니다.
+     */
+    function applySurveyCsvSummary(event) {
+      const input = event.target;
+      const statusEl = document.getElementById('survey-csv-status');
+      const gridEl = document.getElementById('survey-highlights-grid');
+
+      if (!input || !input.files || input.files.length === 0 || !gridEl) return;
+
+      const file = input.files[0];
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+        try {
+          const text = String(e.target && e.target.result ? e.target.result : '');
+          const lines = text
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter((line) => line.length > 0);
+
+          // 헤더 줄 제외 응답 행 계산
+          const responseCount = Math.max(0, lines.length - 1);
+          const joinedBody = lines.slice(1).join(' ');
+
+          // 교사 연수에서 자주 등장하는 키워드 빈도 집계
+          const keywords = [
+            { label: '수업·활동 제작', terms: ['수업', '활동', '퀴즈', '탐구', '교과'] },
+            { label: '초보·기초 실습', terms: ['기초', '입문', '처음', '쉬운', '초보', '예시'] },
+            { label: '학급·업무 활용', terms: ['학급', '업무', '타이머', '뽑기', '운영', '평가'] }
+          ];
+
+          const ranked = keywords
+            .map((item) => {
+              const count = item.terms.reduce((acc, term) => {
+                const matches = joinedBody.match(new RegExp(term, 'g'));
+                return acc + (matches ? matches.length : 0);
+              }, 0);
+              return { ...item, count };
+            })
+            .sort((a, b) => b.count - a.count);
+
+          gridEl.innerHTML = ranked
+            .map(
+              (item, idx) => `
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="text-xs font-bold text-brand-600 mb-1">설문 반영 #${idx + 1} · 언급 ${item.count}회</div>
+                <h3 class="text-base font-bold text-slate-900">${item.label} 중심 구성</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                  제출된 설문 응답(${responseCount}건 기준)에서 확인된 '${item.label}' 요구를 반영하여 실습 예제와 안내 자료를 구성했습니다.
+                </p>
+              </div>
+            `
+            )
+            .join('');
+
+          if (statusEl) {
+            statusEl.textContent = `반영 완료: 총 ${responseCount}건의 설문 응답 기준`;
+          }
+        } catch (parseErr) {
+          if (statusEl) {
+            statusEl.textContent = 'CSV 파일을 읽는 중 오류가 발생했습니다.';
+          }
+        }
+      };
+
+      reader.onerror = function () {
+        if (statusEl) {
+          statusEl.textContent = '파일을 불러올 수 없습니다.';
+        }
+      };
+
+      reader.readAsText(file, 'utf-8');
+    }
+  </script>
+</body>
+</html>
